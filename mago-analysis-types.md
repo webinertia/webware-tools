@@ -127,6 +127,23 @@ writable as real hints and are not listed here.
 - `$param` - variable types (template / `@param-out`-style references)
 - `covariant` / `contravariant` - generic variance markers on parameters
 
+## Yield tag
+
+`@mago-yield T` on a class types the value a `yield` of its instances evaluates to: the class's
+template arguments are substituted into `T`, so a `Load<User>` makes `yield $load` evaluate to
+`User` rather than the generator's send type.
+
+```php
+/**
+ * @template T
+ * @mago-yield T
+ */
+final class Load {}
+```
+
+A class inherits the tag from its parents and interfaces. A value with no tag anywhere in its
+hierarchy leaves `yield` at the generator's declared send type.
+
 ## Parser notes
 
 - All keywords are matched case-insensitively **except** `min`, `max`, `real`, `double`, `scalar`,

@@ -63,16 +63,17 @@ through the revision its own `composer.lock` resolves.
 ## Release and versioning policy
 
 The prerelease line is finished. `1.0.0-alpha.*`, `1.0.0-beta.*` and `1.0.0-rc.*` are history, and
-the package is on stable `1.0.0` and semantic versioning from here. A release number answers two
+the package is on stable `2.0.0` and semantic versioning from here. A release number answers two
 questions: did the toolset change, and how disruptive is that change to a consumer.
 
 | Change | Release |
 |---|---|
-| Any tool releases a minor or patch, such as a Mago bump | Patch: `1.0.x` |
-| A new tool is added, or an existing tool gains a new capability | Minor: `1.x.0` |
+| Any tool releases a minor or patch, such as a Mago bump | Patch: `2.0.x` |
+| A new tool is added, or an existing tool gains a new capability | Minor: `2.x.0` |
 | One tool is replaced by another | Major: `x.0.0` |
+| A guard rule changes in a way that requires consumer code to move | Major: `x.0.0` |
 
-**Consumers take a caret range.** A dependent requires `^1.0` and never an exact pin, so patch and
+**Consumers take a caret range.** A dependent requires `^2.0` and never an exact pin, so patch and
 minor releases arrive on `composer update` without an edit in the consumer. Only a major release
 asks the consumer to act.
 

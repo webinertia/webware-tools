@@ -196,8 +196,8 @@ the pinned 1.60.1)
   (`App\ConfigProvider`) is accepted and then permits nothing, so it can never be used to carve out a
   false positive. This also makes a one-segment root behave differently from a two-segment root,
   verified against mago 1.51.0: `Webware\*` matches the namespace `Webware\Acl` alone, so
-  `Webware\Acl\Http\RequestHandler\X` is still flagged, while `App\*` matches every first-level
-  namespace under `App` (`App\Repository`, `App\RequestHandler`, `App\Middleware`) and therefore
+  `Webware\Acl\Http\Handler\X` is still flagged, while `App\*` matches every first-level
+  namespace under `App` (`App\Repository`, `App\Handler`, `App\Middleware`) and therefore
   permits the whole application. Bare `App` and `App\` are broader still, permitting everything
   beneath the root. There is no narrow one-segment composition-root selector, which is why the
   centre keeps `Webware\*` literal and does not attempt a root-agnostic equivalent.

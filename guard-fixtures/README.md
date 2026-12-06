@@ -197,11 +197,11 @@ segment. They carry the same shapes now, and the boundary is measured the same w
 
 - `WebwareTest\Core\Http\Middleware\AttachCoreServicesMiddlewareTest` is clean. This is the class
   reported on webinertia/webware-core.
-- `WebwareTest\Acl\Http\Admin\RequestHandler\LoginHandlerTest` is clean. This is the shape reported on
+- `WebwareTest\Acl\Http\Admin\Handler\LoginHandlerTest` is clean. This is the shape reported on
   webinertia/webware-acl.
-- `Acme\Blog\Http\Middleware\Handler` and `Acme\Blog\Http\RequestHandler\Dispatcher` are still flagged
+- `Acme\Blog\Http\Middleware\Handler` and `Acme\Blog\Http\Handler\Dispatcher` are still flagged
   with `must-be-named`. A production root in the matched namespace keeps both clauses.
-- `Acme\Blog\Test\Http\Middleware\Handler` and `Acme\Blog\Test\Http\RequestHandler\Dispatcher` are
+- `Acme\Blog\Test\Http\Middleware\Handler` and `Acme\Blog\Test\Http\Handler\Dispatcher` are
   still flagged. The first-segment anchoring holds for the Http prefix too.
 
 Those trap cases are what keeps the exemption from swallowing a real violation, and they are the
@@ -263,7 +263,7 @@ Measured after the change:
 
 An `allow-from` entry is a glob, and `**\Command\**` matches a `Command\` segment at any depth, not
 only the one the matching structural rule governs. The Http structural rules are the reverse: `on` is
-`**\Http\**\Middleware\*` and `**\Http\**\RequestHandler\*`, which match direct children only. The two
+`**\Http\**\Middleware\*` and `**\Http\**\Handler\*`, which match direct children only. The two
 shapes compose into a class that is permitted by the perimeter and examined by no structural rule:
 
 - `App\Fixtures\Http\Middleware\Deep\NestedMiddleware implements Webware\MessageBus\MiddlewareInterface`
@@ -346,7 +346,7 @@ differ, which is what proves the exemption did not widen any production rule.
 
 With the Http exemption cases added as well, the corpus is 193 cases, 104 clean, 89 flagged, and 64
 verdicts differ from the recorded baseline. The 2 further differing verdicts are
-`http-middleware/webwaretest-clean` and `http-request-handler/webwaretest-clean`; the 4 new trap
+`http-middleware/webwaretest-clean` and `http-handler/webwaretest-clean`; the 4 new trap
 cases do not differ, which proves the Http exemption left both production clauses intact.
 
 With the bus interface placement cases added, the corpus is 209 cases, 114 clean, 95 flagged, and 69

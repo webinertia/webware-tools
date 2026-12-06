@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Webware\Fixtures\Http\RequestHandler;
+namespace Webware\Fixtures\Http\Handler;
 
 use Psr\Http\Server\RequestHandlerInterface;
 use Webware\MessageBus\MessageBusInterface;

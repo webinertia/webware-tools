@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Acme\Blog\Http\RequestHandler;
+namespace Acme\Blog\Http\Handler;
 
 use Psr\Http\Server\RequestHandlerInterface;
 final class Dispatcher implements RequestHandlerInterface

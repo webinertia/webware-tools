@@ -116,7 +116,7 @@ the rule and its rationale cannot drift apart.
 - **Http perimeter.** The PSR Http server contracts (`Psr\Http\Server\**`  -
   `MiddlewareInterface`, `RequestHandlerInterface`) are usable only from
   `Webware\**\Http\**` - including the admin-nested `Http\Admin\Middleware\` and
-  `Http\Admin\RequestHandler\` layout - plus `Webware\Async\**` (a runner must accept a PSR-15
+  `Http\Admin\Handler\` layout - plus `Webware\Async\**` (a runner must accept a PSR-15
   handler) and tests. Implementations live under `Http\` and carry the
   `*Middleware` / `*Handler` names.
 - **Message bus.** Message classes conform by per-type sub-namespace (Principle V) rather than by

@@ -210,7 +210,7 @@ reason = "A namespace segment must not repeat its parent segment."
 # `on` is `**\Http\**` rather than `{App,Webware}\**\Http\**`, so a test root is matched by the same
 # prefix as a production root: `WebwareTest\Core\Http\Middleware\` sits under `**\Http\**\Middleware\`
 # exactly as `Webware\Core\Http\Middleware\` does. A test class must be named `*Test`, so the two naming
-# rules would flag every correctly named middleware and request handler test. Test roots are therefore
+# rules would flag every correctly named middleware and handler test. Test roots are therefore
 # exempt with the same shapes the other structural rules use, anchored at the first namespace segment:
 # a later `Test` segment such as `Acme\Blog\Test\Http\Middleware\` is still enforced.
 [[guard.structural.rules]]
@@ -222,12 +222,12 @@ must-implement = "Psr\\Http\\Server\\MiddlewareInterface"
 reason = "Http middleware lives in Http\\Middleware and implements PSR-15 MiddlewareInterface."
 
 [[guard.structural.rules]]
-on = "**\\Http\\**\\RequestHandler\\*"
+on = "**\\Http\\**\\Handler\\*"
 not-on = "{*Test,*TestAsset,*TestIntegration}\\**"
 target = "class"
 must-be-named = "*Handler"
 must-implement = "Psr\\Http\\Server\\RequestHandlerInterface"
-reason = "Http request handlers live in Http\\RequestHandler and implement PSR-15 RequestHandlerInterface."
+reason = "Http handlers live in Http\\Handler and implement PSR-15 RequestHandlerInterface."
 
 # PSR-15 is usable only from Http\ and tests. Two permits are deliberate. `Webware\Async\**`: a runner
 # must accept a request handler. `Webware\Router\**`: a router must hand PSR-15 middleware around, and a
@@ -495,11 +495,11 @@ allow-from = [
 # Request handlers are render-only. Data collection and mutation happen in PSR middleware, which composes
 # anywhere in the pipeline; a handler sits at the terminal end. A handler that holds the bus can dispatch
 # anything, so the boundary is the interface itself and not the bus namespace: `CommandResult` and
-# `MessageStatus` are render inputs and stay available. The pattern also covers `RequestHandler\Container\**`,
+# `MessageStatus` are render inputs and stay available. The pattern also covers `Handler\Container\**`,
 # which is where a handler's factory resolves the bus today; the factory comes off the bus with its handler.
 [[guard.perimeter.restrictions]]
 dependency = "Webware\\MessageBus\\{MessageBusInterface,MessageBus}"
-deny-from = ["**\\Http\\**\\RequestHandler\\**"]
+deny-from = ["**\\Http\\**\\Handler\\**"]
 
 # Repositories stay bus-agnostic: they persist rows and never speak the bus's message contracts. A write is
 # reached by dispatching a command from a command handler, not by handing a command object to a repository.

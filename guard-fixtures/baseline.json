@@ -2,8 +2,11 @@
     "description": "Verdicts recorded from the guard configuration that predates each transformation recorded here. check.php asserts these against expectBefore.",
     "mago": "mago 1.59.0",
     "command": "mago guard guard-fixtures/cases --reporting-format=json",
-    "config": "mago.toml before the root-agnostic transformation, except the cases added with the test-root exemption, which were recorded against the root-agnostic mago.toml before not-on gained the test-root shapes, and the cases added with the Http test-root exemption, which were recorded against the same mago.toml before the two Http rules gained not-on, and the cases added with the bus interface placement perimeter, which were recorded against the same mago.toml before the five bus interface restrictions were added, with the bus middleware allow-from at **\\Middleware\\** as amended: fifteen of the sixteen were clean then, and the Http middleware bucket trap already carried the Http structural rule's must-implement verdict, and the cases added with the nested-bucket denies, which were recorded against the same mago.toml before the five deny-from restrictions were added: all five were clean then",
+    "config": "mago.toml before the root-agnostic transformation, except the cases added with the test-root exemption, which were recorded against the root-agnostic mago.toml before not-on gained the test-root shapes, and the cases added with the Http test-root exemption, which were recorded against the same mago.toml before the two Http rules gained not-on, and the cases added with the bus interface placement perimeter, which were recorded against the same mago.toml before the five bus interface restrictions were added, with the bus middleware allow-from at **\\Middleware\\** as amended: fifteen of the sixteen were clean then, and the Http middleware bucket trap already carried the Http structural rule's must-implement verdict, and the cases added with the nested-bucket denies, which were recorded against the same mago.toml before the five deny-from restrictions were added: all five were clean then, and the cases renamed to Http\\Handler, which were recorded against the mago.toml that still keyed the rule on Http\\RequestHandler: all were clean then",
     "verdicts": {
+        "guard-fixtures/cases/bus-middleware-placement/http-bucket-trap.php": [
+            "must-implement"
+        ],
         "guard-fixtures/cases/bus-middleware/app-must-implement.php": [
             "must-implement"
         ],
@@ -12,9 +15,6 @@
         ],
         "guard-fixtures/cases/bus-middleware/webwaretest-clean.php": [
             "must-be-named"
-        ],
-        "guard-fixtures/cases/bus-middleware-placement/http-bucket-trap.php": [
-            "must-implement"
         ],
         "guard-fixtures/cases/command-handler/app-must-implement.php": [
             "must-implement"
@@ -121,22 +121,6 @@
             "must-be-named",
             "must-implement"
         ],
-        "guard-fixtures/cases/http-request-handler/acme-must-be-named.php": [
-            "must-be-named"
-        ],
-        "guard-fixtures/cases/http-request-handler/app-must-implement.php": [
-            "must-implement"
-        ],
-        "guard-fixtures/cases/http-request-handler/nested-test-segment-must-be-named.php": [
-            "must-be-named"
-        ],
-        "guard-fixtures/cases/http-request-handler/webware-must-implement.php": [
-            "must-implement"
-        ],
-        "guard-fixtures/cases/http-request-handler/webwaretest-clean.php": [
-            "must-be-named",
-            "must-implement"
-        ],
         "guard-fixtures/cases/interface-name/app-match.php": [
             "must-be-named"
         ],
@@ -152,18 +136,9 @@
         "guard-fixtures/cases/listener/webwaretestintegration-clean.php": [
             "must-be-named"
         ],
-        "guard-fixtures/cases/messagebus-handler/acme-handler-denied.php": [
-            "disallowed-implements",
-            "disallowed-use"
-        ],
-        "guard-fixtures/cases/messagebus-handler/app-handler-denied.php": [
-            "disallowed-parameter-type",
-            "disallowed-use"
-        ],
-        "guard-fixtures/cases/messagebus-handler/webware-handler-denied.php": [
-            "disallowed-parameter-type",
-            "disallowed-use"
-        ],
+        "guard-fixtures/cases/messagebus-handler/acme-handler-denied.php": [],
+        "guard-fixtures/cases/messagebus-handler/app-handler-denied.php": [],
+        "guard-fixtures/cases/messagebus-handler/webware-handler-denied.php": [],
         "guard-fixtures/cases/messagebus-repository/app-repository-denied.php": [
             "disallowed-parameter-type",
             "disallowed-use"

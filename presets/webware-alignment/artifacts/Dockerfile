@@ -18,6 +18,13 @@
 # with the package's supported PHP versions and `config.platform.php`.
 ARG PHP_VERSION=8.6.0
 
+# Image the development environment is built on. The default is the official
+# PHP CLI image for PHP_VERSION, so a package that does not set it builds
+# exactly as before. A package that needs a PHP build the official image does
+# not provide (for example one carrying extra extensions) sets BASE_IMAGE to an
+# apt-based image of its own. See "Custom PHP base images" in the preset README.
+ARG BASE_IMAGE=php:${PHP_VERSION}-cli
+
 # Composer version (copied from the official composer image at build time).
 ARG COMPOSER_VERSION=2.11.3
 
@@ -25,15 +32,26 @@ ARG COMPOSER_VERSION=2.11.3
 # inline variable expansion).
 FROM composer:${COMPOSER_VERSION} AS composer
 
-FROM php:${PHP_VERSION}-cli
+FROM ${BASE_IMAGE}
 
 # PECL extension versions, pinned so a rebuild cannot silently pick up a
 # different extension release.
 ARG PCOV_VERSION=1.0.12
 ARG XDEBUG_VERSION=3.5.3
 
+# Extensions the base image must provide once the steps below have run. The
+# build stops here, with the missing name, instead of failing later inside a
+# Composer or PHPUnit run. A package on a custom base lists its own extra
+# extensions, separated by spaces.
+ARG REQUIRED_EXTENSIONS="intl pcntl zip"
+
 # ---------------------------------------------------------------------------
 # System packages + PHP extensions
+#
+# docker-php-ext-install and pecl exist only in the official PHP image. On a
+# custom base the extensions come from the base image itself, so those steps
+# run only where the tools exist. On the official image nothing is skipped and
+# the steps run exactly as before.
 # ---------------------------------------------------------------------------
 RUN set -eux; \
     apt-get update; \
@@ -45,16 +63,34 @@ RUN set -eux; \
         libzip-dev \
         unzip \
     ; \
-    docker-php-ext-install -j"$(nproc)" \
-        intl \
-        pcntl \
-        zip \
-    ; \
-    pecl install "pcov-${PCOV_VERSION}" \
-    && docker-php-ext-enable pcov \
-    ; \
+    if command -v docker-php-ext-install >/dev/null 2>&1; then \
+        docker-php-ext-install -j"$(nproc)" \
+            intl \
+            pcntl \
+            zip \
+        ; \
+        pecl install "pcov-${PCOV_VERSION}" \
+        && docker-php-ext-enable pcov \
+        ; \
+    fi; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/*
+
+# ---------------------------------------------------------------------------
+# Required extensions check
+#
+# Fails the build if the base image lacks an extension the package needs.
+# ---------------------------------------------------------------------------
+RUN set -eux; \
+    printf '%s\n' "${REQUIRED_EXTENSIONS}" \
+    | tr ' ' '\n' \
+    | while read -r extension; do \
+        [ -n "${extension}" ] || continue; \
+        if ! php --ri "${extension}" >/dev/null 2>&1; then \
+            echo "required PHP extension missing from the base image: ${extension}" >&2; \
+            exit 1; \
+        fi; \
+    done
 
 # ---------------------------------------------------------------------------
 # Xdebug (step debugging)
@@ -62,15 +98,20 @@ RUN set -eux; \
 # Installed but disabled by default (xdebug.mode=off) so it does not slow down
 # normal Composer/PHPUnit/Mago runs. Enable it with XDEBUG_MODE=debug (see
 # compose.yml) and connect the IDE to host.docker.internal.
+#
+# A base image that already ships Xdebug keeps its own build and configuration,
+# so nothing is installed or rewritten there.
 RUN set -eux; \
-    pecl install "xdebug-${XDEBUG_VERSION}" \
-    && docker-php-ext-enable xdebug \
-    ; \
-    { \
-        echo 'xdebug.mode=off'; \
-        echo 'xdebug.start_with_request=yes'; \
-        echo 'xdebug.client_host=host.docker.internal'; \
-    } >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
+    if ! php --ri xdebug >/dev/null 2>&1; then \
+        pecl install "xdebug-${XDEBUG_VERSION}" \
+        && docker-php-ext-enable xdebug \
+        ; \
+        { \
+            echo 'xdebug.mode=off'; \
+            echo 'xdebug.start_with_request=yes'; \
+            echo 'xdebug.client_host=host.docker.internal'; \
+        } >> /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini; \
+    fi
 
 # ---------------------------------------------------------------------------
 # Composer

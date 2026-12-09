@@ -3,7 +3,7 @@ schema_version: "1.0"
 preset:
   id: "webware-alignment"
   name: "Webware Tools Alignment"
-  version: "2.0.0"
+  version: "2.1.0"
   description: "Aligns a Webware package's CI/CD pipeline and dev tooling with the organization's required CI workflow"
   author: "Webware"
 

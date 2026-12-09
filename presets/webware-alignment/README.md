@@ -236,6 +236,37 @@ ships an opt-in `mysql` service - uncomment the
 so the dev database matches CI. An optional `phpmyadmin` web UI (<http://localhost:8080>) is also
 included for inspecting the database.
 
+### Custom PHP base images
+
+The `Dockerfile` builds on `php:${PHP_VERSION}-cli` by default, so a package that changes nothing builds
+exactly as before. A package that needs a PHP build the official image does not provide sets the
+`BASE_IMAGE` build argument (in `compose.yml` under `build.args`, or `--build-arg` on the command
+line) and lists what that image must provide in `REQUIRED_EXTENSIONS`.
+
+```yaml
+build:
+  context: .
+  args:
+    BASE_IMAGE: "registry.example.com/php:8.6-custom"
+    REQUIRED_EXTENSIONS: "intl pcntl zip custom_extension"
+```
+
+What the `Dockerfile` does on a custom base:
+
+- `docker-php-ext-install` and the pcov `pecl install` run only where `docker-php-ext-install` exists.
+  On the official image they always run, exactly as before.
+- Xdebug is installed only if the base does not already load it. A base that ships Xdebug keeps its own
+  build and configuration, including `xdebug.client_host`, so set that through `XDEBUG_CONFIG` if
+  step debugging is needed. Coverage then comes from Xdebug (`XDEBUG_MODE=coverage`), since pcov is not
+  installed.
+- The build stops with the name of the first extension in `REQUIRED_EXTENSIONS` that the image does not
+  load, instead of failing later inside Composer or PHPUnit.
+- Composer, Mago and the `composer.lock` derived Mago pin are handled exactly as on the official image.
+
+Requirements for a custom base: an apt-based Linux image (the `Dockerfile` uses `apt-get`), `php` on
+`PATH`, and `curl` plus `tar` (the Mago download). An image that provides none of Composer, git or unzip
+is fine, because the `Dockerfile` installs them. Images that need `apk` or `dnf` are not supported.
+
 ## When to use / when not
 
 Use for: any `webinertia` package that needs its first alignment to the organization's required

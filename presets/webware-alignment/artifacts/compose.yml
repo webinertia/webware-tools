@@ -39,6 +39,12 @@ services:
         # in sync with the package's supported PHP versions and
         # `config.platform.php`.
         PHP_VERSION: "8.6.0"
+        # Uncomment to build on a custom apt-based PHP image instead of the
+        # official php:<PHP_VERSION>-cli. List the extensions that image must
+        # provide in REQUIRED_EXTENSIONS (space separated). See "Custom PHP
+        # base images" in the preset README.
+        # BASE_IMAGE: "registry.example.com/php:8.6-custom"
+        # REQUIRED_EXTENSIONS: "intl pcntl zip custom_extension"
     # Keep the container alive so `docker compose exec` can attach to it.
     # (VS Code Dev Containers override this with their own command.)
     command: sleep infinity

@@ -101,6 +101,9 @@ local overrides is `vendor/webware/webware-tools/mago-guard-realignment.md`.
 - The Dockerfile derives Mago's version from the central `mago.toml` `version =` pin at build
   time (resolved through `composer.lock`); there is no `MAGO_VERSION` build arg. `PHP_VERSION`
   tracks the package's latest supported 8.6 patch release.
+- A package that needs a PHP build the official image does not provide sets the `BASE_IMAGE` build
+  argument and lists the extensions it requires in `REQUIRED_EXTENSIONS`. The rest of the
+  `Dockerfile` is unchanged, so that argument is the only permitted difference from the preset.
 
 ### VII. Line Endings
 

@@ -447,7 +447,8 @@ allow-from = [
 # so it reads the adapter, the profiler and the Sql DDL types to render its panels and persists nothing
 # of its own. Only the three namespaces that actually touch PhpDb are listed - `Debug\` renders the
 # panels, `PhpDb\` holds the delegator that installs the profiler, and `Http\` wires both into the
-# middleware stack. A boundary rule must not block a legitimate consumer.
+# middleware stack. Webware\TraccioAsync\ is the same profiler for the TrueAsync runtime, and is
+# admitted on identical terms. A boundary rule must not block a legitimate consumer.
 [[guard.perimeter.restrictions]]
 dependency = "PhpDb\\{Adapter,ConfigProvider,Container,Exception,Feature,Metadata,Mysql,Pgsql,RowGateway,SchemaFactory,SchemaInterface,Session,Sql,Sqlite,TableGateway,WebwareProvider}\\**"
 allow-from = [
@@ -465,6 +466,9 @@ allow-from = [
     "Webware\\Traccio\\Debug\\**",
     "Webware\\Traccio\\Http\\**",
     "Webware\\Traccio\\PhpDb\\**",
+    "Webware\\TraccioAsync\\Debug\\**",
+    "Webware\\TraccioAsync\\Http\\**",
+    "Webware\\TraccioAsync\\PhpDb\\**",
     "*Test\\**",
     "*TestIntegration\\**",
 ]

@@ -18,6 +18,7 @@ literal-separator = false
 preset = "default"
 method-chain-breaking-style = "same_line"
 preserve-breaking-member-access-chain = true
+preserve-breaking-member-access-chain-first-method-on-same-line = true
 preserve-breaking-argument-list = true
 preserve-breaking-array-like = true
 preserve-breaking-parameter-list = true

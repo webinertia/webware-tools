@@ -39,6 +39,8 @@ writable as real hints and are not listed here.
 | `non-empty-lowercase-string` | |
 | `non-empty-uppercase-string` | |
 | `numeric-string` | |
+| `decimal-int-string` | numeric string that PHP turns into an `int` when used as an array key |
+| `non-decimal-int-string` | string that PHP leaves as a string when used as an array key |
 | `truthy-string` | |
 | `non-falsy-string` | |
 | `literal-string` | |
@@ -59,6 +61,11 @@ writable as real hints and are not listed here.
 |---|---|
 | `real` | alias of `float` |
 | `double` | alias of `float` |
+| `finite-float` | any float except `INF`, `-INF` and `NAN` |
+| `infinite-float` | `INF` or `-INF` |
+| `positive-infinite-float` | `INF` |
+| `negative-infinite-float` | `-INF` |
+| `nan-float` | `NAN` |
 | `literal-float` | float that originated from a literal in source |
 | `1.5` | literal float values |
 
@@ -72,10 +79,12 @@ writable as real hints and are not listed here.
 ## Array / list / iterable types
 
 - `array<V>`, `array<K, V>`
+- `array<K of B, V>` - key template; `K` is bound to `B` and may be used in `V`, as in `array<K of key-of<Config>, Config[K]>`
 - `array{a: int, b?: string}` - shapes, including the `...<T>` additional-fields form
 - `T[]` - slice syntax (sugar for `array<array-key, T>`)
 - `non-empty-array`, `non-empty-array<K, V>`
 - `associative-array`, `associative-array<K, V>`
+- `class-string-map<T of Foo, T>` - array keyed by `class-string<Foo>` whose value type is tied to the class named by its key
 - `list`, `list<T>`
 - `non-empty-list`, `non-empty-list<T>`
 - `iterable<K, V>` - bare `iterable` is native, the generics are not
@@ -84,8 +93,12 @@ writable as real hints and are not listed here.
 ## Callable types
 
 - `callable(int, string=, mixed...): bool` - parameter / return signature
-- `pure-callable` (+ signature)
-- `pure-closure` (+ signature)
+- `callable-array` - `array{0: object|class-string, 1: non-empty-string}` callable array
+- `callable-object` (+ signature) - object with an `__invoke` method; with a signature, also constrained to that signature
+- `pure-callable` (+ signature) - callable without side effects
+- `pure-closure` (+ signature) - closure without side effects
+- `static-closure` (+ signature) - closure that does not bind `$this`
+- `static-pure-closure` (+ signature) - static closure without side effects
 - `Closure<...>`, `Generator<TKey, TValue, TSend, TReturn>` and other generic references
 
 ## Object types
@@ -109,21 +122,22 @@ writable as real hints and are not listed here.
 | `empty` | |
 | `empty-scalar` | |
 | `non-empty-mixed` | truthy mixed |
+| `non-empty-scalar` | truthy string, non-zero int, any float, or `true` |
 | `nothing`, `no-return`, `never-return`, `never-returns` | aliases of `never` |
 | `*`, `_` | wildcard (treated as `mixed`; also marks bivariance in generics) |
 
 ## Type operators / derived types
 
-- `key-of<T>`
+- `key-of<T>` - for an enum, the names of its cases
 - `value-of<T>`
 - `properties-of<T>`, `public-properties-of<T>`, `private-properties-of<T>`, `protected-properties-of<T>`
 - `new<T>`
 - `template-type<T, Foo>`
 - `T[K]` - index access
 - `($x is Foo ? A : B)` - conditional types (also `as`, `not`)
-- `Foo::CONSTANT`, `Foo::PREFIX_*`, `Foo::*_SUFFIX`, `Foo::*` - member references with wildcards
+- `Foo::CONSTANT`, `Foo::PREFIX_*`, `Foo::*_SUFFIX`, `Foo::*`, `Foo::A_*_B` - member references with wildcards anywhere in the name
 - `PREFIX_*`, `*_SUFFIX` - global constant wildcards
-- `Foo::MyAlias`, `!Foo::MyAlias` - type-alias references (`@phpstan-type` / `@psalm-type` / `@phpstan-import-type`)
+- `Foo::MyAlias`, `!Foo::MyAlias` - type-alias references (`@phpstan-type` / `@psalm-type` / `@phpstan-import-type`); an alias may take parameters, as in `Pair<A, B = A>`, and may be declared on a function, method or closure
 - `$param` - variable types (template / `@param-out`-style references)
 - `covariant` / `contravariant` - generic variance markers on parameters
 
